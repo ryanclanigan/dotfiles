@@ -237,7 +237,12 @@ setopt share_history
 export NVM_DIR="$HOME/.nvm"
 # Select a Node version with `nvm use` when needed, rather than at startup.
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh" --no-use
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+# Finish Antigen's deferred setup before NVM and Bun register completions.
+# Its hook removes itself, so completion initialization runs only once.
+if (( ${precmd_functions[(Ie)_antigen_compinit]} )); then
+  _antigen_compinit
+fi
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
 
 . "$HOME/.local/bin/env"
 
