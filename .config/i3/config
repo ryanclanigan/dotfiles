@@ -381,5 +381,12 @@ exec swaync
 # Drata, compliance agent
 exec drata-agent
 
+exec /home/ryan/bin/zoom-better
+exec /home/ryan/bin/slack-better
+exec /home/ryan/bin/discord-better
+exec signal-desktop
+
 # Toggle control center
 bindsym $mod+Shift+n exec swaync-client -t -sw
+
+bindsym ctrl+space exec handy --toggle-transcription

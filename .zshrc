@@ -239,6 +239,8 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh" --no-use
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
+. "$HOME/.local/bin/env"
+
 export PATH="$PATH:/opt/nvim/"
 
 # Added by GitButler installer
@@ -257,3 +259,7 @@ export PATH="$BUN_INSTALL/bin:$PATH"
 
 # beads
 export BEADS_DIR="$HOME/work/.beads"
+
+# >>> sd managed >>>
+eval "$(~/go/bin/sd shell-init zsh)"
+# <<< sd managed <<<
