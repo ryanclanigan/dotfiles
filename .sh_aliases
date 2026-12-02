@@ -38,7 +38,9 @@ alias crab2='cd ~/work/crab2'
 alias crab3='cd ~/work/crab3'
 
 # nim
-export PATH=/home/ryan/.nimble/bin:$PATH
+if [[ $OSTYPE == linux* ]]; then
+  export PATH="/home/ryan/.nimble/bin:$PATH"
+fi
 
 # grunt server -> sq run --dev
 [ ! -r "$HOME/bin/grunt-alias" ] || source "$HOME/bin/grunt-alias"
@@ -61,8 +63,10 @@ alias v='xclip -o'
 alias rm='safe-rm'
 
 # deno stuff
-export DENO_INSTALL="/home/ryan/.deno"
-export PATH="$DENO_INSTALL/bin:$PATH"
+if [[ $OSTYPE == linux* ]]; then
+  export DENO_INSTALL="/home/ryan/.deno"
+  export PATH="$DENO_INSTALL/bin:$PATH"
+fi
 
 # sound stuff
 alias mixer='alsamixer'
