@@ -17,6 +17,8 @@ Zsh loads the existing Oh My Zsh plugins through Antigen and includes Powerlevel
 
 ## Existing machines
 
-The bootstrap symlinks the shell files to this checkout and copies the LazyVim starter into `${XDG_CONFIG_HOME:-$HOME/.config}/nvim`. It keeps existing files and symlinks, including custom prompts and Neovim configurations. To adopt a repo config where one already exists, move the current file or directory to a backup name and rerun. The copied Neovim config can evolve independently on each machine.
+Run `./link-dotfiles.sh` to create symlinks without installing packages. It respects `ZDOTDIR` for `.zshrc`, uses `XDG_CONFIG_HOME` for i3 and Neovim, and puts `slep` in `~/.local/bin`. Shell, Vim, tmux, and X11 dotfiles live in your home directory. Existing files and links are kept. Move an existing config to a backup name to adopt its version from the repo. `settings.zip` is an IntelliJ settings archive for manual import.
+
+Run `./install-lazyvim.sh` to link the repo's Neovim config and install the plugins immediately. It installs editor dependencies with Homebrew on macOS, or uses the tools on your Linux system. Pass `--skip-packages` to use tools already installed on macOS. Pass `--replace` to back up existing Neovim config, data, state, and cache before installing. The installer restores backups if setup fails. With the config linked, edits and LazyVim lockfile updates appear in this checkout.
 
 Run `./bootstrap.sh --config-only` if you manage packages separately. Install Git, curl, zsh, Neovim 0.11.2 or newer with LuaJIT, fzf, ripgrep, fd, the Tree-sitter CLI (0.26.1 or newer), and a C compiler. Lazygit is optional. On x86-64 and ARM64 Linux, the full bootstrap can use upstream binaries when a compatible version of Neovim or Tree-sitter is unavailable.
