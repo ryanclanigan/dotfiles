@@ -1,6 +1,17 @@
-# Key bindings
-# ------------
-if [[ $- == *i* ]]; then
+# Load the fzf-provided integration when available.
+[[ $- == *i* ]] && command -v fzf >/dev/null 2>&1 || return 0
+if fzf_setup=$(fzf --zsh 2>/dev/null); then
+  eval "$fzf_setup"
+  unset fzf_setup
+  return 0
+fi
+unset fzf_setup
+
+if [[ -r /usr/share/doc/fzf/examples/key-bindings.zsh ]]; then
+  source /usr/share/doc/fzf/examples/key-bindings.zsh
+  [[ ! -r /usr/share/doc/fzf/examples/completion.zsh ]] || source /usr/share/doc/fzf/examples/completion.zsh
+  return 0
+fi
 
 # CTRL-R - Paste the selected command from history into the command line
 fzf-history-widget() {
@@ -19,5 +30,3 @@ fzf-history-widget() {
 }
 zle     -N   fzf-history-widget
 bindkey '^R' fzf-history-widget
-
-fi

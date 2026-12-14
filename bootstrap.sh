@@ -129,18 +129,6 @@ install_packages() {
   esac
 }
 
-link_config() {
-  local source=$1 target=$2
-  if [[ -L $target && $target -ef $source ]]; then
-    printf 'Already linked %s\n' "$target"
-  elif exists "$target"; then
-    printf 'Keeping existing %s\n' "$target"
-  else
-    ln -s -- "$source" "$target"
-    printf 'Linked %s\n' "$target"
-  fi
-}
-
 os=$(uname -s)
 mkdir -p -- "$config_dir" "$local_bin"
 scratch=$(mktemp -d "$config_dir/.dotfiles.XXXXXXXX")
@@ -161,17 +149,6 @@ if ! exists "$config_dir/antigen.zsh"; then
   printf 'Installed %s\n' "$config_dir/antigen.zsh"
 fi
 
-mkdir -p -- "${ZDOTDIR:-$HOME}"
-link_config "$repo_dir/.zshrc" "${ZDOTDIR:-$HOME}/.zshrc"
-link_config "$repo_dir/.sh_aliases" "$HOME/.sh_aliases"
-link_config "$repo_dir/.p10k.zsh" "$HOME/.p10k.zsh"
-
-if exists "$config_dir/nvim"; then
-  printf 'Keeping existing %s\n' "$config_dir/nvim"
-else
-  cp -R -- "$repo_dir/.config/nvim" "$scratch/nvim"
-  mv -- "$scratch/nvim" "$config_dir/nvim"
-  printf 'Installed LazyVim config in %s\n' "$config_dir/nvim"
-fi
+"$repo_dir/link-dotfiles.sh"
 
 printf '\nRun zsh -l to start zsh, then nvim. Plugins install on first launch.\n'
