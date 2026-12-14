@@ -38,8 +38,8 @@ alias crab2='cd ~/work/crab2'
 alias crab3='cd ~/work/crab3'
 
 # nim
-if [[ $OSTYPE == linux* ]]; then
-  export PATH="/home/ryan/.nimble/bin:$PATH"
+if [[ $OSTYPE == linux* && -d $HOME/.nimble/bin ]]; then
+  export PATH="$HOME/.nimble/bin:$PATH"
 fi
 
 # grunt server -> sq run --dev
@@ -53,18 +53,18 @@ alias c='xclip -selection clipboard'
 alias v='xclip -o'
 
 
-eval "clear"
-
 # Copy and Paste
 alias c='xclip -selection clipboard'
 alias v='xclip -o'
 
 # safety for rm
-alias rm='safe-rm'
+if command -v safe-rm >/dev/null 2>&1; then
+  alias rm='safe-rm'
+fi
 
 # deno stuff
-if [[ $OSTYPE == linux* ]]; then
-  export DENO_INSTALL="/home/ryan/.deno"
+if [[ $OSTYPE == linux* && -d $HOME/.deno/bin ]]; then
+  export DENO_INSTALL="$HOME/.deno"
   export PATH="$DENO_INSTALL/bin:$PATH"
 fi
 
